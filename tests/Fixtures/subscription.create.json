@@ -1,0 +1,43 @@
+{
+  "event": "subscription.create",
+  "data": {
+    "domain": "test",
+    "status": "active",
+    "subscription_code": "SUB_vsyqdmlzble3uii",
+    "email_token": "d7gofp6yppn3qz7",
+    "amount": 500000,
+    "cron_expression": "0 0 28 * *",
+    "next_payment_date": "2027-01-28T00:00:00.000Z",
+    "open_invoice": null,
+    "createdAt": "2026-12-28T12:00:00.000Z",
+    "plan": {
+      "name": "Pro monthly",
+      "plan_code": "PLN_pro_monthly",
+      "description": null,
+      "amount": 500000,
+      "interval": "monthly",
+      "send_invoices": true,
+      "send_sms": true,
+      "currency": "NGN"
+    },
+    "authorization": {
+      "authorization_code": "AUTH_96xphygz",
+      "bin": "408408",
+      "last4": "4081",
+      "exp_month": "12",
+      "exp_year": "2030",
+      "card_type": "visa",
+      "bank": "TEST BANK",
+      "brand": "visa",
+      "reusable": true
+    },
+    "customer": {
+      "first_name": "Ada",
+      "last_name": "Okafor",
+      "email": "ada@example.com",
+      "customer_code": "CUS_xnxdt6s1zg1f4nx",
+      "phone": "",
+      "metadata": {}
+    }
+  }
+}

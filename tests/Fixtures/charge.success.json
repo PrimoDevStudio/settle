@@ -1,0 +1,39 @@
+{
+  "event": "charge.success",
+  "data": {
+    "id": 302961,
+    "domain": "test",
+    "status": "success",
+    "reference": "qTPrJoy9Bx",
+    "amount": 500000,
+    "message": null,
+    "gateway_response": "Approved by Financial Institution",
+    "paid_at": "2026-12-28T12:00:01.000Z",
+    "channel": "card",
+    "currency": "NGN",
+    "metadata": {},
+    "authorization": {
+      "authorization_code": "AUTH_96xphygz",
+      "bin": "408408",
+      "last4": "4081",
+      "exp_month": "12",
+      "exp_year": "2030",
+      "card_type": "visa DEBIT",
+      "bank": "TEST BANK",
+      "brand": "visa",
+      "reusable": true
+    },
+    "customer": {
+      "first_name": "Ada",
+      "last_name": "Okafor",
+      "email": "ada@example.com",
+      "customer_code": "CUS_xnxdt6s1zg1f4nx"
+    },
+    "plan": {
+      "name": "Pro monthly",
+      "plan_code": "PLN_pro_monthly",
+      "amount": 500000,
+      "interval": "monthly"
+    }
+  }
+}
