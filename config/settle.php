@@ -40,4 +40,38 @@ return [
     */
     'grace_days' => (int) env('SETTLE_GRACE_DAYS', 0),
 
+    /*
+    | The plans shown on the pricing table and in the billing portal, keyed
+    | by Paystack plan code. Amounts and intervals are read from Paystack;
+    | set them here only for fake mode or if the API is unreachable.
+    |
+    | 'PLN_xxxxxxxx' => [
+    |     'name' => 'Pro',
+    |     'description' => 'For small teams',
+    |     'features' => ['5 projects', 'Email support'],
+    |     'highlight' => true,
+    | ],
+    */
+    'plans' => [],
+
+    /*
+    | Billing portal, registered with Settle::routes() in routes/web.php.
+    | Set 'layout' to one of your Blade layouts to render the portal inside
+    | it; the portal goes into the section named by 'section'.
+    */
+    'portal' => [
+        'layout' => env('SETTLE_PORTAL_LAYOUT'),
+        'section' => 'content',
+        'subscription_type' => 'default',
+        'return_to' => null,
+    ],
+
+    /*
+    | Fake mode replaces the Paystack API with a local stand-in, including a
+    | test checkout page and signed webhooks sent straight to your app. Use
+    | it to build and demo billing without a Paystack account or a tunnel.
+    | Never enable it where real customers pay.
+    */
+    'fake' => (bool) env('SETTLE_FAKE', false),
+
 ];

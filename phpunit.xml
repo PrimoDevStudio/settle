@@ -6,6 +6,7 @@
     <testsuites>
         <testsuite name="Settle">
             <directory>tests/Feature</directory>
+            <directory>tests/Fake</directory>
         </testsuite>
     </testsuites>
     <source>

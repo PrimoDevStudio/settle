@@ -2,10 +2,10 @@
 
 namespace Settle\Tests\Fixtures;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Settle\Billable;
 
-class User extends Model
+class User extends Authenticatable
 {
     use Billable;
 

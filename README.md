@@ -7,15 +7,30 @@
 
 Subscription billing for Laravel apps that take payments through Paystack.
 
-Plans, subscriptions, signed webhooks, saved cards and one-off charges, with an API that will feel familiar if you have used Laravel Cashier.
+Plans, subscriptions, signed webhooks, saved cards and one-off charges, with an API that will feel familiar if you have used Laravel Cashier. It also ships a drop-in billing portal and a fake Paystack, so you can build and demo the whole flow before you have a Paystack account.
 
 ```bash
 composer require primodevstudio/settle
 ```
 
+<p>
+  <img src="docs/portal.png" alt="Billing portal with the current plan, card on file, plan options and payment history" width="560">
+</p>
+
+Try it in a minute: the [demo app](demo) runs the full flow, including renewals and a failed card, with no keys.
+
 ## Why another Paystack package
 
-Most Laravel Paystack packages either wrap the raw API and leave subscriptions to you, or were Cashier ports that are no longer maintained. Settle covers the whole subscription lifecycle, handles webhooks safely, and is tested against every supported Laravel and PHP version on each release.
+Most Laravel Paystack packages either wrap the raw API and leave subscriptions to you, or were Cashier ports that are no longer maintained. The complaints that come up again and again:
+
+| What people run into | What Settle does |
+|---|---|
+| Packages that only wrap the API, so every app rebuilds subscription state from scratch | Subscriptions, payments and saved cards are stored and kept in sync for you |
+| Duplicate or out-of-order webhooks granting access twice or never | Every delivery is signature-checked and fingerprinted; a retry is never applied twice |
+| No way to change plans, because Paystack has no plan change endpoint | `swap()` moves the customer to the new plan on their renewal date with no double charge |
+| Testing locally needs a tunnel and a test account just to see a webhook | Fake mode serves a test checkout page and delivers signed webhooks in-process |
+| Every app has to build its own billing page | A billing portal and pricing table you can use as is or publish and restyle |
+| Abandoned forks that break on new Laravel releases | Tested against Laravel 11, 12 and 13 on every push |
 
 ## Setup
 
@@ -113,6 +128,65 @@ To let customers update their card, send them to Paystack's hosted page:
 return redirect($user->subscription()->manageUrl());
 ```
 
+## Billing portal
+
+Register the portal routes in `routes/web.php`:
+
+```php
+use Settle\Settle;
+
+Settle::routes();                                   // /billing, behind ['web', 'auth']
+Settle::routes('account/billing', ['web', 'auth', 'verified']);
+```
+
+List the plans you sell in `config/settle.php` (publish it with `php artisan vendor:publish --tag=settle-config`). Names, descriptions and features live here; prices and intervals are read from Paystack so they always match what customers are charged:
+
+```php
+'plans' => [
+    'PLN_solo_monthly' => ['name' => 'Solo', 'features' => ['3 boards', 'Email reminders']],
+    'PLN_team_monthly' => ['name' => 'Team', 'features' => ['Unlimited boards', 'Up to 10 people'], 'highlight' => true],
+],
+```
+
+The portal shows the current plan and its status, the card on file, plan changes, cancel and resume, and payment history. Customers without a plan see the pricing table and go to Paystack checkout; when they come back the payment is verified straight away, so the page is correct before the webhook lands.
+
+To render it inside your own layout, set `SETTLE_PORTAL_LAYOUT=layouts.app`; the portal goes into the `content` section. The pieces are also Blade components:
+
+```blade
+<x-settle::pricing />                         {{-- public pricing page --}}
+<x-settle::subscription :subscription="$sub" />
+<x-settle::payments :payments="$payments" />
+```
+
+Colours are CSS variables (`--settle-accent`, `--settle-ink`, `--settle-radius` and so on) on the `.settle` wrapper. For bigger changes, `php artisan vendor:publish --tag=settle-views`.
+
+## Protecting routes
+
+```php
+Route::middleware(['auth', 'settle.subscribed'])->group(...);              // any valid plan
+Route::middleware(['auth', 'settle.subscribed:default,PLN_team'])->get(...); // a specific plan
+```
+
+Customers without a plan are sent to the billing portal. JSON requests get a 402.
+
+## Fake mode
+
+Set `SETTLE_FAKE=true` and Settle swaps the Paystack API for a local stand-in:
+
+- Checkout goes to a test page on your own app, with a card that succeeds and one that is declined.
+- Webhooks are signed with your secret and delivered in-process, through the same verification as real ones. No tunnel needed.
+- Prices come from the `amount`, `currency` and `interval` you set on each plan in config.
+
+Things that normally take a month can be triggered on demand:
+
+```bash
+php artisan settle:fake renewal ada@example.com
+php artisan settle:fake failed ada@example.com      # renewal declined, subscription past due
+php artisan settle:fake not-renew ada@example.com
+```
+
+`Settle\Testing\FakePaystack` can be used in your own feature tests the same way. Never enable fake mode where real customers pay.
+
 ## One-off charges
 
 ```php
@@ -171,8 +245,15 @@ Event::listen(InvoicePaymentFailed::class, function ($event) {
 composer test
 ```
 
-The suite never calls the real Paystack API.
+The suite never calls the real Paystack API. It covers the API client with faked HTTP responses, every webhook path, the portal, and full checkouts through fake mode.
 
-## License
+## Roadmap
+
+- Proration when moving to a more expensive plan mid-cycle
+- Invoice PDFs from payment history
+- Coupons through Paystack's split and discount features
+- Seat-based plans
+
+## Licence
 
 MIT

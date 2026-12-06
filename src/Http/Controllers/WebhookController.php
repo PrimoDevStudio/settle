@@ -52,13 +52,7 @@ class WebhookController
         event(new WebhookReceived($payload));
 
         try {
-            DB::transaction(function () use ($event, $payload) {
-                $method = 'handle'.Str::studly(str_replace('.', '_', $event));
-
-                if (method_exists($this, $method)) {
-                    $this->{$method}($payload['data'] ?? []);
-                }
-            });
+            $this->process($event, $payload['data'] ?? []);
         } catch (Throwable $e) {
             $record?->forceFill(['error' => $e->getMessage()])->save();
 
@@ -75,8 +69,29 @@ class WebhookController
         return new Response('Webhook handled', 200);
     }
 
+    /**
+     * Apply an event to the local records. Also used when the customer
+     * returns from checkout, so the portal is up to date before the
+     * webhook arrives.
+     */
+    public function process(string $event, array $data): void
+    {
+        DB::transaction(function () use ($event, $data) {
+            $method = 'handle'.Str::studly(str_replace('.', '_', $event));
+
+            if (method_exists($this, $method)) {
+                $this->{$method}($data);
+            }
+        });
+    }
+
     protected function handleChargeSuccess(array $data): void
     {
+        // The same charge can reach us twice: once when the customer returns
+        // from checkout and once as a webhook. Records are updated both
+        // times, events only fire the first time.
+        $alreadyPaid = (bool) Payment::where('reference', $data['reference'] ?? '')->first()?->paid();
+
         $owner = $this->resolveOwner($data);
 
         if ($owner && ($auth = $data['authorization'] ?? null) && ($auth['reusable'] ?? false)) {
@@ -114,6 +129,10 @@ class WebhookController
                 'paid_at' => isset($data['paid_at']) ? Carbon::parse($data['paid_at']) : now(),
             ],
         );
+
+        if ($alreadyPaid) {
+            return;
+        }
 
         event(new PaymentSucceeded($payment, $data));
 

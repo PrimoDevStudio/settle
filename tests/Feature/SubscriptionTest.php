@@ -9,11 +9,6 @@ beforeEach(function () {
     Http::preventStrayRequests();
 });
 
-function paystack(array $data): array
-{
-    return ['status' => true, 'message' => 'ok', 'data' => $data];
-}
-
 it('starts a checkout for a plan and records a pending subscription', function () {
     Http::fake([
         'api.paystack.co/customer' => Http::response(paystack(['customer_code' => 'CUS_new', 'email' => 'ada@example.com'])),

@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f7f7f5; color: #18181b; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+a { color: inherit; }
+.top { background: #fff; border-bottom: 1px solid #e7e5e0; }
+.top-inner, .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+.top-inner { display: flex; align-items: center; gap: 1.5rem; height: 60px; }
+.logo { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; }
+.logo span { width: 22px; height: 22px; border-radius: 6px; background: #c2410c; display: inline-block; position: relative; }
+.logo span::after { content: ""; position: absolute; left: 5px; right: 5px; top: 10px; height: 2px; background: #fff; border-radius: 2px; box-shadow: 0 -4px 0 #fff, 0 4px 0 #fff; }
+.nav { display: flex; gap: 1.1rem; font-size: .95rem; }
+.nav a { text-decoration: none; color: #57534e; }
+.nav a.on, .nav a:hover { color: #18181b; }
+.who { margin-left: auto; display: flex; align-items: center; gap: .75rem; font-size: .93rem; color: #57534e; }
+.who form { margin: 0; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: #18181b; text-decoration: underline; cursor: pointer; }
+.wrap { padding-top: 2.5rem; padding-bottom: 4rem; }
+h1 { font-size: 2rem; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 .5rem; }
+.lead { color: #57534e; font-size: 1.08rem; max-width: 560px; margin: 0 0 2.25rem; }
+.page-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.tools { margin-top: 2.5rem; border: 1px dashed #d6d3cd; border-radius: 12px; padding: 1.1rem 1.25rem; background: #fbfaf8; }
+.tools h2 { font-size: .98rem; margin: 0 0 .25rem; }
+.tools p { margin: 0 0 .8rem; color: #57534e; font-size: .93rem; }
+.tools form { display: inline; margin: 0 .4rem .4rem 0; }
+.tools button { border: 1px solid #d6d3cd; background: #fff; border-radius: 8px; padding: .45rem .8rem; font: inherit; font-size: .9rem; cursor: pointer; }
+.tools button:hover { border-color: #18181b; }
+.people { display: grid; gap: .75rem; max-width: 460px; }
+.person { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid #e7e5e0; border-radius: 12px; padding: .9rem 1.1rem; }
+.person p { margin: 0; }
+.person small { color: #78716c; }
+.person button { border: 1px solid #18181b; background: #18181b; color: #fff; border-radius: 8px; padding: .5rem .9rem; font: inherit; font-weight: 600; cursor: pointer; }
+.boards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.board { background: #fff; border: 1px solid #e7e5e0; border-radius: 12px; padding: 1.1rem 1.25rem; }
+.board h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.board p { margin: 0; color: #78716c; font-size: .9rem; }
+.note { color: #78716c; font-size: .9rem; margin-top: 2rem; }

@@ -60,3 +60,22 @@ jobs:
           coverage: none
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/pint --test
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php: '8.3'
+          extensions: pdo_sqlite
+          coverage: none
+      - name: Install
+        working-directory: demo
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+      - name: Tests
+        working-directory: demo
+        run: php artisan test

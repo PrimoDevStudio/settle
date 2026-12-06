@@ -142,7 +142,7 @@ trait Billable
             'metadata' => ['description' => $description],
         ]);
 
-        return $this->payments()->updateOrCreate(
+        $payment = $this->payments()->updateOrCreate(
             ['reference' => $data['reference']],
             [
                 'paystack_id' => $data['id'] ?? null,
@@ -153,5 +153,11 @@ trait Billable
                 'paid_at' => ($data['status'] ?? null) === 'success' ? now() : null,
             ],
         );
+
+        if ($payment->paid()) {
+            event(new Events\PaymentSucceeded($payment, $data));
+        }
+
+        return $payment;
     }
 }
