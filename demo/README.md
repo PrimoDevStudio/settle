@@ -25,3 +25,14 @@ The billing page has demo controls that send the webhooks Paystack would send we
 ## Resetting
 
 `php artisan demo:reset` wipes and reseeds the database. The scheduler runs it every night at 03:00 on the public demo.
+
+## Deploying the demo (Docker, Railway)
+
+`demo/Dockerfile` builds from the repository root, so the demo installs Settle from the same checkout:
+
+```bash
+docker build -f demo/Dockerfile -t settle-demo .
+docker run -p 8080:8080 -e APP_KEY=base64:... settle-demo
+```
+
+On [Railway](https://railway.com), the root `railway.json` points at that Dockerfile. Create a service from this repo, set `APP_KEY` and `APP_URL`, and generate a domain. A volume at `/data` is optional: the demo reseeds itself on every start and at 03:00 each night.

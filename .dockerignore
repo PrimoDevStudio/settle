@@ -1,0 +1,13 @@
+.git
+vendor
+composer.lock
+demo/vendor
+demo/.env
+demo/database/*.sqlite
+demo/storage/logs/*
+demo/storage/framework/cache/*
+demo/storage/framework/sessions/*
+demo/storage/framework/views/*
+tests
+docs
+HANDOVER.md
