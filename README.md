@@ -30,7 +30,7 @@ Most Laravel Paystack packages either wrap the raw API and leave subscriptions t
 | No way to change plans, because Paystack has no plan change endpoint | `swap()` moves the customer to the new plan on their renewal date with no double charge |
 | Testing locally needs a tunnel and a test account just to see a webhook | Fake mode serves a test checkout page and delivers signed webhooks in-process |
 | Every app has to build its own billing page | A billing portal and pricing table you can use as is or publish and restyle |
-| Abandoned forks that break on new Laravel releases | Tested against Laravel 11, 12 and 13 on every push |
+| Abandoned forks that break on new Laravel releases | Tested against Laravel 12 and 13 on every push |
 
 ## Setup
 
@@ -237,7 +237,6 @@ Event::listen(InvoicePaymentFailed::class, function ($event) {
 |---|---|
 | 13.x | 8.3, 8.4 |
 | 12.x | 8.2, 8.3, 8.4 |
-| 11.x | 8.2, 8.3 |
 
 ## Testing
 

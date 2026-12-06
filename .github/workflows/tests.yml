@@ -12,12 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - laravel: '11.*'
-            testbench: '9.*'
-            php: '8.2'
-          - laravel: '11.*'
-            testbench: '9.*'
-            php: '8.3'
           - laravel: '12.*'
             testbench: '10.*'
             php: '8.2'
@@ -40,7 +34,11 @@ jobs:
         with:
           php: ${{ matrix.php }}
           extensions: pdo_sqlite
+          ini-values: error_reporting=E_ALL & ~E_DEPRECATED
           coverage: none
+
+      - name: Show PHP version
+        run: php -v
 
       - name: Install dependencies
         run: |
