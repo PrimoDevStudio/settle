@@ -1,4 +1,9 @@
-# Settle
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img src="docs/logo/logo-light.svg" alt="Settle" height="48">
+  </picture>
+</h1>
 
 Subscription billing for Laravel apps that take payments through Paystack.
 
