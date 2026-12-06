@@ -35,4 +35,4 @@ docker build -f demo/Dockerfile -t settle-demo .
 docker run -p 8080:8080 -e APP_KEY=base64:... settle-demo
 ```
 
-On [Railway](https://railway.com), the root `railway.json` points at that Dockerfile. Create a service from this repo, set `APP_KEY` and `APP_URL`, and generate a domain. A volume at `/data` is optional: the demo reseeds itself on every start and at 03:00 each night.
+On [Railway](https://railway.com), create a service from this repo, set the Dockerfile path to `demo/Dockerfile` and the health check path to `/up`, set `APP_KEY` and `APP_URL`, and generate a domain. A volume at `/data` is optional: the demo reseeds itself on every start and at 03:00 each night.
