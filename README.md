@@ -34,6 +34,12 @@ Most Laravel Paystack packages either wrap the raw API and leave subscriptions t
 
 ## Setup
 
+Install the package into your Laravel app:
+
+```bash
+composer require primodevstudio/settle
+```
+
 Add your keys to `.env`:
 
 ```dotenv
